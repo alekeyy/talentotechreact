@@ -8,7 +8,7 @@ function ItemListContainer(){
         const [cargando, setCargando] = useState(true);
 
         useEffect(() => {
-            fetch('/products.json')
+            fetch(`${import.meta.env.BASE_URL}products.json`)
             .then((res) => {
                 if (!res.ok) {
                 throw new Error('No se pudo cargar la información de los productos');

@@ -7,7 +7,7 @@ function PeopleListContainer(){
         const [cargando, setCargando] = useState(true);
 
         useEffect(() => {
-            fetch('/people.json')
+            fetch(`${import.meta.env.BASE_URL}people.json`)
             .then((res) => {
                 if (!res.ok) {
                 throw new Error('No se pudo cargar la información de las personas');

@@ -10,7 +10,7 @@ function ItemDetailContainer(){
         const [cargando, setCargando] = useState(true);
 
         useEffect(() => {
-            fetch('/productos.json')
+            fetch(`${import.meta.env.BASE_URL}products.json`)
             .then((res) => {
                 if (!res.ok) {
                 throw new Error('No se pudo cargar la información del producto');
