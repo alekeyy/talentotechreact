@@ -1,6 +1,5 @@
 import "./styles/footer.css"
 import { useState } from "react";
-import PeopleListContainer from "../people/PeopleListContainer";
 
 function Footer() {
     const [email, setEmail] = useState("");
@@ -60,12 +59,6 @@ function Footer() {
                         </form>
                     )}
                 </div>
-            </div>
-
-            {/* Tarjetas del equipo */}
-            <div className="site-footer-team">
-                <h6>Nuestro equipo</h6>
-                <PeopleListContainer />
             </div>
 
             <hr className="hr" />

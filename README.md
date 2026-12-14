@@ -63,7 +63,8 @@ React 19 · Vite · React Router 7 · Firebase (Firestore y Authentication) · R
 
 ### Cargar datos de ejemplo (opcional)
 
-`npm run seed` carga los productos y el equipo de `scripts/data/` si las colecciones están vacías. Como escribe sin iniciar sesión, solo funciona mientras Firestore está en **modo de prueba**, antes de publicar las reglas.
+- `npm run seed` carga los productos y el equipo de `scripts/data/` si las colecciones están vacías. Como escribe sin iniciar sesión, solo funciona mientras Firestore está en **modo de prueba**, antes de publicar las reglas.
+- `npm run cargar-productos` agrega el catálogo de `scripts/data/productos-extra.json` (11 placas NVIDIA, AMD e Intel) con las reglas ya publicadas. Pide el email y la contraseña de un administrador; la contraseña se escribe oculta y no se guarda. Si un producto con el mismo nombre ya existe, lo saltea. Las fotos son de Wikimedia Commons: ver [créditos](scripts/data/creditos-imagenes.md).
 
 ### Crear un administrador
 
@@ -102,6 +103,7 @@ npm run check-rules
 | `npm run preview` | Sirve el build localmente para probarlo |
 | `npm run lint` | Revisa el código con ESLint |
 | `npm run seed` | Carga datos de ejemplo (solo en modo de prueba) |
+| `npm run cargar-productos` | Agrega productos iniciando sesión como admin |
 | `npm run check-rules` | Verifica las reglas de seguridad sin sesión |
 
 ## Deploy en GitHub Pages

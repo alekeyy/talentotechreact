@@ -106,62 +106,6 @@
   gap: var(--space-2);
 }
 
-.site-footer-team {
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--color-divider);
-}
-
-.site-footer-team h6 {
-  color: color-mix(in srgb, var(--color-text) 55%, transparent);
-}
-
-/* — tarjetas del equipo — */
-.people-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: var(--space-3);
-}
-
-.person-card {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  background: var(--color-surface);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  font-size: 12.5px;
-}
-
-.person-photo {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  object-fit: cover;
-  background: var(--color-accent-2);
-  color: var(--color-bg);
-  font-weight: 700;
-}
-
-.person-name {
-  margin: 0;
-}
-
-.person-position {
-  margin: 0;
-  color: color-mix(in srgb, var(--color-text) 55%, transparent);
-}
-
-.person-card a {
-  color: var(--color-accent);
-  text-decoration: none;
-  word-break: break-all;
-}
-
 @media (max-width: 600px) {
   .site-footer {
     padding: 22px 16px;
@@ -170,8 +114,4 @@
   .site-footer-top {
     gap: var(--space-6);
   }
-}
-
-.person-card a {
-  display: block;
 }

@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "seed": "node --env-file=.env scripts/seed-firestore.js",
     "set-admin": "node --env-file=.env scripts/set-admin.js",
-    "check-rules": "node --env-file=.env scripts/check-rules.js"
+    "check-rules": "node --env-file=.env scripts/check-rules.js",
+    "cargar-productos": "node --env-file=.env scripts/cargar-productos.js"
   },
   "dependencies": {
     "bootstrap": "^5.3.9",
