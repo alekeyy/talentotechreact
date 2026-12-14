@@ -13,6 +13,18 @@ const firebaseConfig = {
     appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
+// Si falta alguna variable (típico en el deploy cuando no se cargaron los secrets),
+// lo avisamos con un mensaje claro en vez de una página en blanco sin explicación.
+const variablesFaltantes = Object.entries(firebaseConfig)
+    .filter(([, valor]) => !valor)
+    .map(([clave]) => clave);
+if (variablesFaltantes.length > 0) {
+    console.error(
+        `Faltan variables de entorno de Firebase: ${variablesFaltantes.join(", ")}. ` +
+        "Revisá el archivo .env (o los secrets del repositorio en GitHub)."
+    );
+}
+
 const app = initializeApp(firebaseConfig);
 
 // Exportamos la base de datos para usarla desde cualquier componente
