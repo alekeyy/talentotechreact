@@ -35,6 +35,12 @@
     font-weight: 700;
 }
 
+.cart-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
 @media (max-width: 600px) {
     .cart-item {
         flex-wrap: wrap;

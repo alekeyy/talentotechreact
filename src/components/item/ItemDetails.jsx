@@ -1,12 +1,15 @@
 import "./styles/items.css"
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext.jsx";
 
 function ItemDetails({id, nombre, precio, imagen}){
     const [contador, setContador] = useState(0);
     const [mensaje, setMensaje] = useState("");
     const [favorito, setFavorito] = useState(false);
-    const { addToCart } = useCart();
+    const { addToCart, isInCart, getCantidadActual } = useCart();
+    // Lo que ya hay en el carrito vive en el contexto: no se pierde al navegar
+    const cantidadActual = getCantidadActual(id);
 
     const aumentar = () => {
         setContador(contador + 1);
@@ -39,6 +42,11 @@ function ItemDetails({id, nombre, precio, imagen}){
                 <h3 className="product-title">{nombre} {favorito == false ? "☆" : "★"}</h3>
                 <p className="product-text">Articulo a partir de ${precio}</p>
                 <p className="product-text">Contador: {contador}</p>
+                {isInCart(id) && (
+                    <p className="product-text text-muted">
+                        Ya tenés {cantidadActual} en el carrito · <Link to="/carrito">Ver carrito</Link>
+                    </p>
+                )}
                 <p>{mensaje}</p>
                 <div className="product-actions">
                     <button className="btn btn-secondary" onClick={() => aumentar()}>+</button>

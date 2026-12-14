@@ -3,14 +3,20 @@ import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext.jsx";
 
 function Cart() {
-    const { cart, clearCart, getCartTotal } = useCart();
+    const { cart, clearCart, removeItem, getCartTotal } = useCart();
 
+    const finalizarCompra = () => {
+        alert("¡Gracias por tu compra!");
+        clearCart();
+    }
+
+    // Carrito vacío: mensaje y botón para volver a comprar
     if (cart.length === 0) {
         return (
             <section>
-                <h2>Carrito de compras</h2>
-                <p className="text-muted">Tu carrito está vacío.</p>
-                <Link to="/productos" className="btn btn-primary">Ir a productos</Link>
+                <h2>El carrito está vacío</h2>
+                <p className="text-muted">Agregá productos para continuar la compra.</p>
+                <Link to="/productos" className="btn btn-primary">Ver productos</Link>
             </section>
         );
     }
@@ -27,12 +33,16 @@ function Cart() {
                             <p className="text-muted">Cantidad: {item.cantidad} · Precio unitario: ${item.precio}</p>
                         </div>
                         <p className="cart-item-subtotal">${Number(item.precio) * item.cantidad}</p>
+                        <button className="btn btn-ghost" onClick={() => removeItem(item.id)}>Eliminar</button>
                     </li>
                 ))}
             </ul>
             <hr className="hr" />
             <h3>Total a pagar: ${getCartTotal()}</h3>
-            <button className="btn btn-secondary" onClick={clearCart}>Vaciar carrito</button>
+            <div className="cart-actions">
+                <button className="btn btn-secondary" onClick={clearCart}>Vaciar carrito</button>
+                <Link to="/" className="btn btn-primary" onClick={finalizarCompra}>Finalizar compra</Link>
+            </div>
         </section>
     );
 }

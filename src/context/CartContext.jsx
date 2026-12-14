@@ -34,6 +34,22 @@ export const CartProvider = ({ children }) => {
         setCart([]);
     };
 
+    // Elimina un producto puntual del carrito
+    const removeItem = (productId) => {
+        setCart(cart.filter(item => item.id !== productId));
+    };
+
+    // true si el producto ya está en el carrito
+    const isInCart = (productId) => {
+        return cart.some(item => item.id === productId);
+    };
+
+    // Cuántas unidades de un producto hay en el carrito (0 si no está)
+    const getCantidadActual = (productId) => {
+        const item = cart.find(item => item.id === productId);
+        return item ? item.cantidad : 0;
+    };
+
     // Total de unidades, para el contador del Nav
     const getCartQuantity = () => {
         return cart.reduce((acc, item) => acc + item.cantidad, 0);
@@ -44,7 +60,18 @@ export const CartProvider = ({ children }) => {
     };
 
     return (
-        <CartContext.Provider value={{ cart, addToCart, clearCart, getCartQuantity, getCartTotal }}>
+        <CartContext.Provider
+            value={{
+                cart,
+                addToCart,
+                removeItem,
+                isInCart,
+                getCantidadActual,
+                clearCart,
+                getCartQuantity,
+                getCartTotal
+            }}
+        >
             {children}
         </CartContext.Provider>
     );
