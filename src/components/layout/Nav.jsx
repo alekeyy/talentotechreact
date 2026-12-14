@@ -1,5 +1,6 @@
 import "./styles/nav.css"
 import { Link } from "react-router-dom";
+import CartWidget from "../cart/CartWidget.jsx";
 
 function Nav() {
     return (
@@ -7,7 +8,7 @@ function Nav() {
             <ul className="site-nav-list">
                 <li><Link to="/">Inicio</Link></li>
                 <li><Link to="/productos">Productos</Link></li>
-                <li><Link to="/carrito" className="site-nav-cart">Carrito</Link></li>
+                <li><CartWidget /></li>
             </ul>
         </nav>
     );

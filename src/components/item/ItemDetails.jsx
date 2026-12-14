@@ -1,10 +1,12 @@
 import "./styles/items.css"
 import { useState } from "react";
+import { useCart } from "../../context/CartContext.jsx";
 
-function ItemDetails({nombre, precio, imagen}){
+function ItemDetails({id, nombre, precio, imagen}){
     const [contador, setContador] = useState(0);
     const [mensaje, setMensaje] = useState("");
     const [favorito, setFavorito] = useState(false);
+    const { addToCart } = useCart();
 
     const aumentar = () => {
         setContador(contador + 1);
@@ -20,6 +22,15 @@ function ItemDetails({nombre, precio, imagen}){
     const addFavorito = () => {
         setFavorito(!favorito)
     }
+    const comprar = () => {
+        if(contador < 1){
+            setMensaje("Elegí al menos una unidad para agregar al carrito");
+            return;
+        }
+        addToCart({id, nombre, precio, imagen}, contador);
+        setMensaje(`Agregaste ${contador} unidad(es) de ${nombre} al carrito`);
+        setContador(0);
+    }
 
     return <>
         <div className="product product-detail">
@@ -32,7 +43,7 @@ function ItemDetails({nombre, precio, imagen}){
                 <div className="product-actions">
                     <button className="btn btn-secondary" onClick={() => aumentar()}>+</button>
                     <button className="btn btn-secondary" onClick={() => restar()}>-</button>
-                    <button className="btn btn-primary">Comprar</button>
+                    <button className="btn btn-primary" onClick={() => comprar()}>Agregar {contador} al carrito</button>
                     <button className="btn btn-ghost" onClick={() => addFavorito()}>{favorito == false ? "Añadir a" : "Quitar de"} favoritos</button>
                 </div>
             </div>
