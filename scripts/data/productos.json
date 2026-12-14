@@ -1,0 +1,5 @@
+[
+    {"nombre": "RTX 3050", "categoria": "NVIDIA", "precio": 3000, "stock": 10, "imagen": "https://www.maximus.com.ar/Temp/App_WebSite/App_PictureFiles/Items/912-V812-060.jpg"},
+    {"nombre": "RTX 3050", "categoria": "NVIDIA", "precio": 4500, "stock": 8, "imagen": "https://statics.qloud.com.ar/318/06-11-2024-03-11-48_11.png"},
+    {"nombre": "RTX 3050", "categoria": "NVIDIA", "precio": 5000, "stock": 5, "imagen": "https://bioscomputacion.com.ar/img/Public/1161/36078-producto-0000000000415069674930415069.jpg"}
+]

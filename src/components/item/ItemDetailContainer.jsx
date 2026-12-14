@@ -1,6 +1,8 @@
 import ItemDetails from "./ItemDetails"
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
+import { doc, getDoc } from "firebase/firestore";
+import { db } from "../../firebase/config";
 
 
 function ItemDetailContainer(){
@@ -10,22 +12,19 @@ function ItemDetailContainer(){
         const [cargando, setCargando] = useState(true);
 
         useEffect(() => {
-            fetch(`${import.meta.env.BASE_URL}products.json`)
-            .then((res) => {
-                if (!res.ok) {
-                throw new Error('No se pudo cargar la información del producto');
-                }
-                return res.json();
-            })
-            .then((data) => {
-                const encontrado = data.find((item) => item.id === Number(id));
-                if (!encontrado) {
+            // doc() apunta a un único documento por su ID
+            const docRef = doc(db, "productos", id);
+            getDoc(docRef)
+            .then((resp) => {
+                if (!resp.exists()) {
                 throw new Error('El producto no existe');
                 }
-                setProducto(encontrado);
+                setProducto({ ...resp.data(), id: resp.id });
             })
             .catch((error) => {
-                setError(error.message);
+                setError(error.message === 'El producto no existe'
+                    ? error.message
+                    : 'No se pudo cargar la información del producto');
             })
             .finally(() => {
                 setCargando(false);

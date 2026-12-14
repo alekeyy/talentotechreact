@@ -171,3 +171,7 @@
     gap: var(--space-6);
   }
 }
+
+.person-card a {
+  display: block;
+}

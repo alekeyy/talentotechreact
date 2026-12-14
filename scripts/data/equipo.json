@@ -1,0 +1,6 @@
+[
+    {"nombre": "Big Boss", "rol": "CEO", "email": "fakemail@fake.com", "linkedinURL": "", "fotoURL": ""},
+    {"nombre": "Big Brain", "rol": "CTO", "email": "fakemail@fake.com", "linkedinURL": "", "fotoURL": ""},
+    {"nombre": "Rindongo Mondongo", "rol": "IT Manager", "email": "fakemail@fake.com", "linkedinURL": "", "fotoURL": ""},
+    {"nombre": "Aquerina Aquafina", "rol": "HR Manager", "email": "fakemail@fake.com", "linkedinURL": "", "fotoURL": ""}
+]

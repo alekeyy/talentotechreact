@@ -1,5 +1,7 @@
 import ItemList from "./ItemList"
 import { useState, useEffect } from "react";
+import { collection, getDocs } from "firebase/firestore";
+import { db } from "../../firebase/config";
 
 
 function ItemListContainer(){
@@ -8,18 +10,16 @@ function ItemListContainer(){
         const [cargando, setCargando] = useState(true);
 
         useEffect(() => {
-            fetch(`${import.meta.env.BASE_URL}products.json`)
-            .then((res) => {
-                if (!res.ok) {
-                throw new Error('No se pudo cargar la información de los productos');
-                }
-                return res.json();
+            // collection() crea la referencia; getDocs() hace la petición
+            const productosDB = collection(db, "productos");
+            getDocs(productosDB)
+            .then((resp) => {
+                setProductos(
+                    resp.docs.map((doc) => ({ ...doc.data(), id: doc.id }))
+                );
             })
-            .then((data) => {
-                setProductos(data);
-            })
-            .catch((error) => {
-                setError(error.message);
+            .catch(() => {
+                setError('No se pudo cargar la información de los productos');
             })
             .finally(() => {
                 setCargando(false);

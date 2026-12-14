@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext.jsx";
 
-function ItemDetails({id, nombre, precio, imagen}){
+function ItemDetails({id, nombre, categoria, precio, stock, imagen}){
     const [contador, setContador] = useState(0);
     const [mensaje, setMensaje] = useState("");
     const [favorito, setFavorito] = useState(false);
@@ -12,6 +12,11 @@ function ItemDetails({id, nombre, precio, imagen}){
     const cantidadActual = getCantidadActual(id);
 
     const aumentar = () => {
+        // No se puede pedir más de lo que queda (contando lo que ya está en el carrito)
+        if(contador + cantidadActual >= stock){
+            setMensaje("No hay más stock disponible de este producto");
+            return;
+        }
         setContador(contador + 1);
         setMensaje("");
     }
@@ -30,7 +35,7 @@ function ItemDetails({id, nombre, precio, imagen}){
             setMensaje("Elegí al menos una unidad para agregar al carrito");
             return;
         }
-        addToCart({id, nombre, precio, imagen}, contador);
+        addToCart({id, nombre, categoria, precio, stock, imagen}, contador);
         setMensaje(`Agregaste ${contador} unidad(es) de ${nombre} al carrito`);
         setContador(0);
     }
@@ -40,7 +45,9 @@ function ItemDetails({id, nombre, precio, imagen}){
             <img className="img-thumbnail product-img" src={imagen} alt={nombre}></img>
             <div>
                 <h3 className="product-title">{nombre} {favorito == false ? "☆" : "★"}</h3>
+                <span className="tag tag-accent-2">{categoria}</span>
                 <p className="product-text">Articulo a partir de ${precio}</p>
+                <p className="product-text text-muted">Stock disponible: {stock}</p>
                 <p className="product-text">Contador: {contador}</p>
                 {isInCart(id) && (
                     <p className="product-text text-muted">

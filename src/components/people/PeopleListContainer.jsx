@@ -1,5 +1,7 @@
 import PeopleList from "./PeopleList.jsx"
 import { useState, useEffect } from "react";
+import { collection, getDocs } from "firebase/firestore";
+import { db } from "../../firebase/config";
 
 function PeopleListContainer(){
         const [personas, setPersonas] = useState([]);
@@ -7,25 +9,22 @@ function PeopleListContainer(){
         const [cargando, setCargando] = useState(true);
 
         useEffect(() => {
-            fetch(`${import.meta.env.BASE_URL}people.json`)
-            .then((res) => {
-                if (!res.ok) {
-                throw new Error('No se pudo cargar la información de las personas');
-                }
-                return res.json();
+            const equipoDB = collection(db, "equipo");
+            getDocs(equipoDB)
+            .then((resp) => {
+                setPersonas(
+                    resp.docs.map((doc) => ({ ...doc.data(), id: doc.id }))
+                );
             })
-            .then((data) => {
-                setPersonas(data);
-            })
-            .catch((error) => {
-                setError(error.message);
+            .catch(() => {
+                setError('No se pudo cargar la información del equipo');
             })
             .finally(() => {
                 setCargando(false);
             });
         }, []);
 
-        if (cargando) {return <p>Cargando personas, por favor espere...</p>;}
+        if (cargando) {return <p>Cargando equipo, por favor espere...</p>;}
 
         if (error) { return <p>Error: {error}</p>; }
 
