@@ -1,0 +1,68 @@
+rules_version = '2';
+
+// Reglas de seguridad de Firestore para GPU Seller.
+// Se pegan en la consola de Firebase > Firestore Database > Reglas > Publicar.
+//
+// Las rutas protegidas de React solo esconden pantallas: estas reglas son las
+// que realmente impiden que alguien lea o modifique datos sin permiso.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ¿El usuario logueado tiene rol "admin" en usuarios/<uid>?
+    function esAdmin() {
+      let ruta = /databases/$(database)/documents/usuarios/$(request.auth.uid);
+      return request.auth != null
+        && exists(ruta)
+        && get(ruta).data.rol == 'admin';
+    }
+
+    // Validación del lado del servidor (la misma idea que la clase 11)
+    function productoValido() {
+      let p = request.resource.data;
+      return p.keys().hasOnly(['nombre', 'categoria', 'precio', 'stock', 'imagen'])
+        && p.nombre is string && p.nombre.size() > 0 && p.nombre.size() <= 60
+        && p.categoria is string && p.categoria.size() > 0 && p.categoria.size() <= 30
+        && p.precio is number && p.precio > 0
+        && p.stock is int && p.stock >= 0
+        && p.imagen is string && p.imagen.size() > 0;
+    }
+
+    function cuponValido() {
+      let c = request.resource.data;
+      return c.keys().hasOnly(['codigo', 'descuento'])
+        && c.codigo is string && c.codigo.size() > 0 && c.codigo.size() <= 30
+        && c.descuento is int && c.descuento >= 1 && c.descuento <= 100;
+    }
+
+    // Catálogo: lo ve cualquiera, solo un admin lo modifica
+    match /productos/{productoId} {
+      allow read: if true;
+      allow create, update: if esAdmin() && productoValido();
+      allow delete: if esAdmin();
+    }
+
+    // Tarjetas del footer: públicas, solo un admin las modifica
+    match /equipo/{personaId} {
+      allow read: if true;
+      allow write: if esAdmin();
+    }
+
+    // Cupones: solo administradores
+    match /cupones/{cuponId} {
+      allow read, delete: if esAdmin();
+      allow create, update: if esAdmin() && cuponValido();
+    }
+
+    // Roles: cada usuario puede leer solo el suyo y nadie se asigna un rol desde la app.
+    // Los roles se cargan a mano desde la consola de Firebase.
+    match /usuarios/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Cualquier otra colección queda cerrada
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

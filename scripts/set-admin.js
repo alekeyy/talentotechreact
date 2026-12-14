@@ -4,6 +4,11 @@
 //
 // Crea el documento usuarios/<UID> con { rol: "admin" }, igual que
 // hacerlo a mano desde la consola como indica la clase 12.
+//
+// IMPORTANTE: solo funciona con Firestore en modo de prueba. Con las reglas de
+// firestore.rules publicadas nadie puede asignarse un rol desde afuera: en ese
+// caso creá el documento a mano en la consola (colección usuarios, ID = UID,
+// campo rol = "admin").
 import { initializeApp } from "firebase/app";
 import { getFirestore, doc, setDoc } from "firebase/firestore";
 

@@ -3,6 +3,9 @@
 //
 // Si una colección ya tiene documentos no la toca, así se puede correr
 // varias veces sin duplicar datos.
+//
+// IMPORTANTE: solo funciona con Firestore en modo de prueba. Con las reglas de
+// firestore.rules publicadas, solo un admin logueado puede escribir.
 import { readFile } from "node:fs/promises";
 import { initializeApp } from "firebase/app";
 import { getFirestore, collection, getDocs, addDoc, limit, query } from "firebase/firestore";
