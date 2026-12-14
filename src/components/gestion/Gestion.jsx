@@ -8,6 +8,8 @@ function Gestion() {
     const [productos, setProductos] = useState([]);
     const [error, setError] = useState(null);
     const [cargando, setCargando] = useState(true);
+    // null = el formulario crea; un producto = el formulario edita ese producto
+    const [productoAEditar, setProductoAEditar] = useState(null);
 
     // Leemos los productos una sola vez al montar el componente.
     // (El material usa [productos] como dependencia: eso genera un bucle infinito)
@@ -24,9 +26,25 @@ function Gestion() {
         });
     }, []);
 
-    // El formulario nos avisa cuando creó un producto y lo sumamos a la lista
-    const agregarALista = (nuevoProducto) => {
-        setProductos(prevProductos => [...prevProductos, nuevoProducto]);
+    // El formulario nos avisa cuando guardó: si fue edición reemplazamos, si no agregamos
+    const actualizarLista = (productoGuardado, fueEdicion) => {
+        if (fueEdicion) {
+            setProductos(prevProductos => prevProductos.map(prod =>
+                prod.id === productoGuardado.id ? productoGuardado : prod
+            ));
+            setProductoAEditar(null);
+        } else {
+            setProductos(prevProductos => [...prevProductos, productoGuardado]);
+        }
+    };
+
+    const handleEditClick = (producto) => {
+        setProductoAEditar(producto);
+        window.scrollTo({ top: 0, behavior: "smooth" }); // llevamos al usuario al formulario
+    };
+
+    const cancelarEdicion = () => {
+        setProductoAEditar(null);
     };
 
     const handleDelete = async (id) => {
@@ -34,6 +52,7 @@ function Gestion() {
         if (!confirmacion) return;
         try {
             await deleteDoc(doc(db, "productos", id));
+            if (productoAEditar?.id === id) setProductoAEditar(null);
             // Actualizamos el estado local para que la UI refleje el cambio al instante
             setProductos(productos.filter(prod => prod.id !== id));
             alert("Producto eliminado.");
@@ -46,7 +65,11 @@ function Gestion() {
     return (
         <section className="gestion">
             <h2>Gestión de productos</h2>
-            <FormContainer onProductoAgregado={agregarALista} />
+            <FormContainer
+                productoAEditar={productoAEditar}
+                onProductoGuardado={actualizarLista}
+                onCancelarEdicion={cancelarEdicion}
+            />
 
             <hr className="hr" />
             <h3>Lista de productos</h3>
@@ -54,11 +77,14 @@ function Gestion() {
             {error && <p>Error: {error}</p>}
             <ul className="gestion-list">
                 {productos.map((prod) => (
-                    <li key={prod.id} className="gestion-item">
+                    <li key={prod.id} className={`gestion-item ${productoAEditar?.id === prod.id ? "gestion-item-activo" : ""}`}>
                         <span>
                             <strong>{prod.nombre}</strong> · {prod.categoria} · ${prod.precio} · Stock: {prod.stock}
                         </span>
-                        <button className="btn btn-ghost" onClick={() => handleDelete(prod.id)}>Eliminar</button>
+                        <div className="gestion-item-acciones">
+                            <button className="btn btn-ghost" onClick={() => handleEditClick(prod)}>Editar</button>
+                            <button className="btn btn-ghost" onClick={() => handleDelete(prod.id)}>Eliminar</button>
+                        </div>
                     </li>
                 ))}
             </ul>

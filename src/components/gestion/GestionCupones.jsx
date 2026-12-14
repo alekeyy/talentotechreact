@@ -33,6 +33,11 @@ function GestionCupones() {
     // Create: addDoc agrega el cupón a la colección "cupones"
     const manejarEnvio = async (evento) => {
         evento.preventDefault();
+        const descuento = Number(datosCupon.descuento);
+        if (datosCupon.codigo.trim() === "" || !Number.isInteger(descuento) || descuento < 1 || descuento > 100) {
+            alert("Ingresá un código y un descuento entero entre 1 y 100.");
+            return;
+        }
         const nuevoCupon = {
             codigo: datosCupon.codigo.trim().toUpperCase(),
             descuento: Number(datosCupon.descuento),
@@ -75,10 +80,13 @@ function GestionCupones() {
                     <div className="form-group">
                         <label htmlFor="descuento">Descuento (%)</label>
                         <input className="input" id="descuento" name="descuento" type="number"
-                            value={datosCupon.descuento} onChange={manejarCambio} required />
+                            value={datosCupon.descuento} onChange={manejarCambio}
+                            required min={1} max={100} step={1} />
                     </div>
                 </div>
-                <button className="btn btn-primary" type="submit">Crear cupón</button>
+                <div className="form-actions">
+                    <button className="btn btn-primary" type="submit">Crear cupón</button>
+                </div>
             </form>
 
             <hr className="hr" />

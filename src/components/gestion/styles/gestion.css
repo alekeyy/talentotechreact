@@ -19,3 +19,13 @@
 .gestion-item:hover {
     background: color-mix(in srgb, var(--color-text) 5%, transparent);
 }
+
+.gestion-item-activo {
+    background: var(--color-accent-100);
+}
+
+.gestion-item-acciones {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--space-1);
+}

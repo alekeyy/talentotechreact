@@ -1,9 +1,9 @@
-import { useState } from 'react'
-import { collection, addDoc } from 'firebase/firestore'
+import { useState, useEffect } from 'react'
+import { collection, addDoc, doc, updateDoc } from 'firebase/firestore'
 import { db } from '../../firebase/config'
 import FormularioProducto from './FormularioProducto.jsx'
 
-const estadoInicialForm = { nombre: '', categoria: '', precio: '', stock: '' };
+const estadoInicialForm = { nombre: '', categoria: '', precio: '', stock: '', imagen: '' };
 
 // Sube la imagen a ImgBB y devuelve su URL pública
 const subirImagen = async (archivo) => {
@@ -25,12 +25,33 @@ const subirImagen = async (archivo) => {
     return imgbbData.data.url;
 };
 
-function FormContainer({ onProductoAgregado }) {
+// Validación manual: devuelve un mensaje de error, o null si todo está bien
+const validarProducto = (datos, hayImagen) => {
+    if (datos.nombre.trim() === '') return 'El nombre no puede estar vacío.';
+    if (datos.categoria.trim() === '') return 'La categoría no puede estar vacía.';
+    const precio = Number(datos.precio);
+    if (datos.precio === '' || isNaN(precio) || precio <= 0) return 'El precio debe ser un número mayor a cero.';
+    const stock = Number(datos.stock);
+    if (datos.stock === '' || !Number.isInteger(stock) || stock < 0) return 'El stock debe ser un número entero, cero o mayor.';
+    if (!hayImagen) return 'Elegí una imagen para el producto.';
+    return null;
+};
+
+// productoAEditar: null para crear, o el producto que se está editando
+function FormContainer({ productoAEditar, onProductoGuardado, onCancelarEdicion }) {
     const [datosForm, setDatosForm] = useState(estadoInicialForm);
     const [imagenFile, setImagenFile] = useState(null);
     const [enviando, setEnviando] = useState(false);
+    const [inputImagenKey, setInputImagenKey] = useState(0);
 
-    // Un solo manejador para todos los inputs de texto: usa el atributo name
+    // Cada vez que cambia productoAEditar, poblamos (o limpiamos) el formulario
+    useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- patrón pedido en la clase 11
+        setDatosForm(productoAEditar ?? estadoInicialForm);
+        setImagenFile(null);
+        setInputImagenKey(k => k + 1); // vacía el input de archivo
+    }, [productoAEditar]);
+
     const manejarCambio = (evento) => {
         const { name, value } = evento.target;
         setDatosForm({ ...datosForm, [name]: value });
@@ -42,26 +63,43 @@ function FormContainer({ onProductoAgregado }) {
 
     const manejarEnvio = async (evento) => {
         evento.preventDefault();
-        const formulario = evento.target;
+
+        const errorValidacion = validarProducto(datosForm, imagenFile || datosForm.imagen);
+        if (errorValidacion) {
+            alert(errorValidacion);
+            return; // Detiene el envío: no se contacta a Firebase
+        }
+
         setEnviando(true);
         try {
-            const urlImagen = await subirImagen(imagenFile);
-            const productoCompleto = {
-                ...datosForm,
-                precio: Number(datosForm.precio),
-                stock: Number(datosForm.stock),
+            // Si no se eligió una imagen nueva, mantenemos la actual
+            const urlImagen = imagenFile ? await subirImagen(imagenFile) : datosForm.imagen;
+
+            // eslint-disable-next-line no-unused-vars -- sacamos el id: no se guarda como campo
+            const { id, ...datos } = datosForm;
+            const productoFinal = {
+                ...datos,
+                nombre: datos.nombre.trim(),
+                categoria: datos.categoria.trim(),
+                precio: Number(datos.precio),
+                stock: Number(datos.stock),
                 imagen: urlImagen,
             };
 
-            // addDoc crea el documento con un ID automático y nos devuelve su referencia
-            const docRef = await addDoc(collection(db, 'productos'), productoCompleto);
-            onProductoAgregado({ ...productoCompleto, id: docRef.id });
-
-            // Reseteamos el formulario solo si todo salió bien
-            setDatosForm(estadoInicialForm);
-            setImagenFile(null);
-            formulario.reset();
-            alert('Producto guardado con éxito.');
+            if (productoAEditar) {
+                // Update: referencia al documento existente + updateDoc
+                await updateDoc(doc(db, 'productos', productoAEditar.id), productoFinal);
+                onProductoGuardado({ ...productoFinal, id: productoAEditar.id }, true);
+                alert('Producto actualizado con éxito.');
+            } else {
+                // Create: addDoc genera un ID automático
+                const docRef = await addDoc(collection(db, 'productos'), productoFinal);
+                onProductoGuardado({ ...productoFinal, id: docRef.id }, false);
+                setDatosForm(estadoInicialForm);
+                setImagenFile(null);
+                setInputImagenKey(k => k + 1);
+                alert('Producto guardado con éxito.');
+            }
         } catch (error) {
             console.error('Error en el proceso de envío:', error);
             alert(`No se pudo guardar el producto: ${error.message}`);
@@ -77,6 +115,9 @@ function FormContainer({ onProductoAgregado }) {
             manejarCambioImagen={manejarCambioImagen}
             manejarEnvio={manejarEnvio}
             enviando={enviando}
+            modoEdicion={!!productoAEditar}
+            cancelarEdicion={onCancelarEdicion}
+            inputImagenKey={inputImagenKey}
         />
     );
 }
