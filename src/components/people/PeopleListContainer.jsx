@@ -2,6 +2,8 @@ import PeopleList from "./PeopleList.jsx"
 import { useState, useEffect } from "react";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../../firebase/config";
+import Cargando from "../ui/Cargando.jsx";
+import MensajeError from "../ui/MensajeError.jsx";
 
 function PeopleListContainer(){
         const [personas, setPersonas] = useState([]);
@@ -24,9 +26,9 @@ function PeopleListContainer(){
             });
         }, []);
 
-        if (cargando) {return <p>Cargando equipo, por favor espere...</p>;}
+        if (cargando) {return <Cargando texto="Cargando equipo..." alto="120px" />;}
 
-        if (error) { return <p>Error: {error}</p>; }
+        if (error) { return <MensajeError>{error}</MensajeError>; }
 
     return <PeopleList personas={personas} />
 }

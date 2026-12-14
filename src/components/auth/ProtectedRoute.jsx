@@ -1,5 +1,6 @@
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
+import Cargando from "../ui/Cargando.jsx";
 
 // Envuelve una ruta y solo la muestra si hay sesión (y, si se indica, el rol correcto).
 // Ejemplo: <ProtectedRoute rolesPermitidos={['admin']}><Gestion /></ProtectedRoute>
@@ -9,7 +10,7 @@ function ProtectedRoute({ children, rolesPermitidos }) {
 
     // Mientras Firebase verifica la sesión no redirigimos (evita expulsar al recargar)
     if (loading) {
-        return <p>Cargando...</p>;
+        return <Cargando texto="Verificando sesión..." />;
     }
 
     // Sin sesión: al login, recordando a dónde quería ir

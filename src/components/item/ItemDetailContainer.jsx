@@ -4,6 +4,8 @@ import { useParams, Link } from "react-router-dom";
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "../../firebase/config";
 import Seo from "../layout/Seo.jsx";
+import Cargando from "../ui/Cargando.jsx";
+import MensajeError from "../ui/MensajeError.jsx";
 
 
 function ItemDetailContainer(){
@@ -32,9 +34,14 @@ function ItemDetailContainer(){
             });
         }, [id]);
 
-        if (cargando) {return <p>Cargando producto, por favor espere...</p>;}
+        if (cargando) {return <Cargando texto="Cargando producto..." />;}
 
-        if (error) { return <p>Error: {error}</p>; }
+        if (error) {
+            return <>
+                <MensajeError>{error}</MensajeError>
+                <Link to="/productos" className="btn btn-ghost">← Volver a productos</Link>
+            </>;
+        }
 
     return <>
         {/* Título y descripción dinámicos según el producto */}

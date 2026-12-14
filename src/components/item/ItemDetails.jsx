@@ -1,6 +1,7 @@
 import "./styles/items.css"
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { toast } from "react-toastify";
 import { useCart } from "../../context/CartContext.jsx";
 import { FaPlus, FaMinus, FaCartPlus, FaStar, FaRegStar } from "react-icons/fa";
 
@@ -37,7 +38,8 @@ function ItemDetails({id, nombre, categoria, precio, stock, imagen}){
             return;
         }
         addToCart({id, nombre, categoria, precio, stock, imagen}, contador);
-        setMensaje(`Agregaste ${contador} unidad(es) de ${nombre} al carrito`);
+        setMensaje("");
+        toast.success(`Agregaste ${contador} unidad(es) de ${nombre} al carrito`);
         setContador(0);
     }
 
@@ -49,19 +51,19 @@ function ItemDetails({id, nombre, categoria, precio, stock, imagen}){
                 <span className="tag tag-accent-2">{categoria}</span>
                 <p className="product-text">Articulo a partir de ${precio}</p>
                 <p className="product-text text-muted">Stock disponible: {stock}</p>
-                <p className="product-text">Contador: {contador}</p>
+                <p className="product-text" aria-live="polite">Contador: {contador}</p>
                 {isInCart(id) && (
                     <p className="product-text text-muted">
                         Ya tenés {cantidadActual} en el carrito · <Link to="/carrito">Ver carrito</Link>
                     </p>
                 )}
-                <p>{mensaje}</p>
+                {mensaje && <p className="product-aviso" role="alert">{mensaje}</p>}
                 <div className="product-actions">
-                    <button className="btn btn-secondary" onClick={() => aumentar()} aria-label="Sumar una unidad"><FaPlus /></button>
-                    <button className="btn btn-secondary" onClick={() => restar()} aria-label="Restar una unidad"><FaMinus /></button>
-                    <button className="btn btn-primary" onClick={() => comprar()}><FaCartPlus /> Agregar {contador} al carrito</button>
+                    <button className="btn btn-secondary" onClick={() => aumentar()} aria-label="Sumar una unidad"><FaPlus aria-hidden="true" /></button>
+                    <button className="btn btn-secondary" onClick={() => restar()} aria-label="Restar una unidad"><FaMinus aria-hidden="true" /></button>
+                    <button className="btn btn-primary" onClick={() => comprar()}><FaCartPlus aria-hidden="true" /> Agregar {contador} al carrito</button>
                     <button className="btn btn-ghost" onClick={() => addFavorito()} aria-pressed={favorito}>
-                        {favorito ? <FaStar /> : <FaRegStar />} {favorito == false ? "Añadir a" : "Quitar de"} favoritos
+                        {favorito ? <FaStar aria-hidden="true" /> : <FaRegStar aria-hidden="true" />} {favorito == false ? "Añadir a" : "Quitar de"} favoritos
                     </button>
                 </div>
             </div>

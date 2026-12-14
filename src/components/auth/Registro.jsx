@@ -9,12 +9,14 @@ function Registro() {
     const [password, setPassword] = useState("");
     const [error, setError] = useState(null);
     const [enviando, setEnviando] = useState(false);
+    const [emailEnUso, setEmailEnUso] = useState(false);
     const { signup } = useAuth();
     const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError(null);
+        setEmailEnUso(false);
         if (password.length < 6) {
             setError("La contraseña debe tener al menos 6 caracteres.");
             return;
@@ -26,10 +28,8 @@ function Registro() {
             navigate("/");
         } catch (error) {
             if (error.code === "auth/email-already-in-use") {
-                const quiereLoguearse = window.confirm(
-                    "Este correo electrónico ya está registrado. ¿Desea intentar iniciar sesión?"
-                );
-                navigate(quiereLoguearse ? "/login" : "/");
+                // En vez de un window.confirm, ofrecemos el login dentro del formulario
+                setEmailEnUso(true);
             } else {
                 console.error("Error en el registro:", error.code);
                 setError("Ocurrió un error al registrar el usuario. Verifique los datos e intente nuevamente.");
@@ -55,7 +55,12 @@ function Registro() {
                         onChange={(e) => setPassword(e.target.value)} required minLength={6}
                         placeholder="Mínimo 6 caracteres" autoComplete="new-password" />
                 </div>
-                {error && <p className="form-error">{error}</p>}
+                {error && <p className="form-error" role="alert">{error}</p>}
+                {emailEnUso && (
+                    <p className="form-error" role="alert">
+                        Este correo electrónico ya está registrado. <Link to="/login">¿Querés iniciar sesión?</Link>
+                    </p>
+                )}
                 <div className="form-actions">
                     <button className="btn btn-primary" type="submit" disabled={enviando}>
                         {enviando ? "Registrando..." : "Registrarse"}

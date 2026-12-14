@@ -1,11 +1,15 @@
-import "./styles/gestion.css"
 import { useState, useEffect } from "react";
 import { collection, getDocs, deleteDoc, doc } from "firebase/firestore";
+import { toast } from "react-toastify";
 import { db } from "../../firebase/config";
 import FormContainer from "../form/FormContainer.jsx";
 import { BotonEditar, BotonEliminar } from "./BotonesAccion.jsx";
+import { ListaGestion, ProductoItem, ProductoInfo, AccionesItem } from "./ListaGestion.jsx";
 import { FaEdit, FaTrash } from "react-icons/fa";
 import Seo from "../layout/Seo.jsx";
+import Cargando from "../ui/Cargando.jsx";
+import MensajeError from "../ui/MensajeError.jsx";
+import ConfirmModal from "../ui/ConfirmModal.jsx";
 
 function Gestion() {
     const [productos, setProductos] = useState([]);
@@ -13,6 +17,9 @@ function Gestion() {
     const [cargando, setCargando] = useState(true);
     // null = el formulario crea; un producto = el formulario edita ese producto
     const [productoAEditar, setProductoAEditar] = useState(null);
+    // Producto que espera confirmación en el modal (null = modal cerrado)
+    const [productoAEliminar, setProductoAEliminar] = useState(null);
+    const [eliminando, setEliminando] = useState(false);
 
     // Leemos los productos una sola vez al montar el componente.
     // (El material usa [productos] como dependencia: eso genera un bucle infinito)
@@ -50,23 +57,27 @@ function Gestion() {
         setProductoAEditar(null);
     };
 
-    const handleDelete = async (id) => {
-        const confirmacion = window.confirm("¿Está seguro de que desea eliminar este producto?");
-        if (!confirmacion) return;
+    // Se ejecuta cuando el usuario confirma en el modal
+    const confirmarEliminacion = async () => {
+        const { id, nombre } = productoAEliminar;
+        setEliminando(true);
         try {
             await deleteDoc(doc(db, "productos", id));
             if (productoAEditar?.id === id) setProductoAEditar(null);
             // Actualizamos el estado local para que la UI refleje el cambio al instante
-            setProductos(productos.filter(prod => prod.id !== id));
-            alert("Producto eliminado.");
+            setProductos(prevProductos => prevProductos.filter(prod => prod.id !== id));
+            toast.success(`"${nombre}" fue eliminado.`);
         } catch (error) {
             console.error("Error al eliminar:", error);
-            alert("No se pudo eliminar el producto.");
+            toast.error("No se pudo eliminar el producto.");
+        } finally {
+            setEliminando(false);
+            setProductoAEliminar(null);
         }
     };
 
     return (
-        <section className="gestion">
+        <section>
             <Seo titulo="Gestión de productos" />
             <h2>Gestión de productos</h2>
             <FormContainer
@@ -77,25 +88,34 @@ function Gestion() {
 
             <hr className="hr" />
             <h3>Lista de productos</h3>
-            {cargando && <p>Cargando productos, por favor espere...</p>}
-            {error && <p>Error: {error}</p>}
-            <ul className="gestion-list">
+            {cargando && <Cargando texto="Cargando productos..." alto="120px" />}
+            {error && <MensajeError>{error}</MensajeError>}
+            <ListaGestion>
                 {productos.map((prod) => (
-                    <li key={prod.id} className={`gestion-item ${productoAEditar?.id === prod.id ? "gestion-item-activo" : ""}`}>
-                        <span>
+                    <ProductoItem key={prod.id} $activo={productoAEditar?.id === prod.id}>
+                        <ProductoInfo>
                             <strong>{prod.nombre}</strong> · {prod.categoria} · ${prod.precio} · Stock: {prod.stock}
-                        </span>
-                        <div className="gestion-item-acciones">
+                        </ProductoInfo>
+                        <AccionesItem>
                             <BotonEditar onClick={() => handleEditClick(prod)} aria-label={`Editar ${prod.nombre}`}>
-                                <FaEdit /> Editar
+                                <FaEdit aria-hidden="true" /> Editar
                             </BotonEditar>
-                            <BotonEliminar onClick={() => handleDelete(prod.id)} aria-label={`Eliminar ${prod.nombre}`}>
-                                <FaTrash /> Eliminar
+                            <BotonEliminar onClick={() => setProductoAEliminar(prod)} aria-label={`Eliminar ${prod.nombre}`}>
+                                <FaTrash aria-hidden="true" /> Eliminar
                             </BotonEliminar>
-                        </div>
-                    </li>
+                        </AccionesItem>
+                    </ProductoItem>
                 ))}
-            </ul>
+            </ListaGestion>
+
+            <ConfirmModal
+                show={productoAEliminar !== null}
+                titulo="Eliminar producto"
+                mensaje={`¿Seguro que querés eliminar "${productoAEliminar?.nombre ?? ""}"? Esta acción no se puede deshacer.`}
+                onConfirmar={confirmarEliminacion}
+                onCancelar={() => setProductoAEliminar(null)}
+                procesando={eliminando}
+            />
         </section>
     );
 }

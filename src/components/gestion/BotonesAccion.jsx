@@ -6,7 +6,7 @@ export const BotonAccion = styled.button`
     align-items: center;
     gap: 6px;
     padding: 5px 12px;
-    margin-left: 8px;
+    white-space: nowrap;
     border: 1px solid var(--color-divider);
     border-radius: 999px;
     background-color: transparent;

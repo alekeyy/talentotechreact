@@ -1,5 +1,6 @@
 import "./styles/cart.css"
 import { Link } from "react-router-dom";
+import { toast } from "react-toastify";
 import { useCart } from "../context/CartContext.jsx";
 import { FaTrash, FaCheck } from "react-icons/fa";
 import Seo from "../components/layout/Seo.jsx";
@@ -8,7 +9,7 @@ function Cart() {
     const { cart, clearCart, removeItem, getCartTotal } = useCart();
 
     const finalizarCompra = () => {
-        alert("¡Gracias por tu compra!");
+        toast.success("¡Gracias por tu compra!");
         clearCart();
     }
 
@@ -37,7 +38,7 @@ function Cart() {
                             <p className="text-muted">Cantidad: {item.cantidad} · Precio unitario: ${item.precio}</p>
                         </div>
                         <p className="cart-item-subtotal">${Number(item.precio) * item.cantidad}</p>
-                        <button className="btn btn-ghost" onClick={() => removeItem(item.id)} aria-label={`Eliminar ${item.nombre} del carrito`}><FaTrash /> Eliminar</button>
+                        <button className="btn btn-ghost" onClick={() => removeItem(item.id)} aria-label={`Eliminar ${item.nombre} del carrito`}><FaTrash aria-hidden="true" /> Eliminar</button>
                     </li>
                 ))}
             </ul>
@@ -45,7 +46,7 @@ function Cart() {
             <h3>Total a pagar: ${getCartTotal()}</h3>
             <div className="cart-actions">
                 <button className="btn btn-secondary" onClick={clearCart}>Vaciar carrito</button>
-                <Link to="/" className="btn btn-primary" onClick={finalizarCompra}><FaCheck /> Finalizar compra</Link>
+                <Link to="/" className="btn btn-primary" onClick={finalizarCompra}><FaCheck aria-hidden="true" /> Finalizar compra</Link>
             </div>
         </section>
     );

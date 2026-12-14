@@ -11,8 +11,9 @@
   top: 0;
   z-index: 10;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 28px;
+  gap: 14px;
   padding: 18px 34px;
   background: var(--color-bg);
   border-bottom: 2px solid var(--color-text);
@@ -31,7 +32,8 @@
 
 .site-header-search {
   position: relative;
-  flex: 0 1 230px;
+  order: 3;
+  flex-basis: 100%;
 }
 
 .site-header-search-icon {
@@ -52,14 +54,15 @@
   padding-left: 32px;
 }
 
-@media (max-width: 720px) {
+/* Mobile-first: lo de arriba es el celular; desde 721px el buscador vuelve a la fila */
+@media (min-width: 721px) {
   .site-header {
-    flex-wrap: wrap;
-    gap: 14px;
+    flex-wrap: nowrap;
+    gap: 28px;
   }
 
   .site-header-search {
-    order: 3;
-    flex-basis: 100%;
+    order: 0;
+    flex: 0 1 230px;
   }
 }

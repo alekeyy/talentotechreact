@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { collection, addDoc, doc, updateDoc } from 'firebase/firestore'
+import { toast } from 'react-toastify'
 import { db } from '../../firebase/config'
 import FormularioProducto from './FormularioProducto.jsx'
 
@@ -66,7 +67,7 @@ function FormContainer({ productoAEditar, onProductoGuardado, onCancelarEdicion 
 
         const errorValidacion = validarProducto(datosForm, imagenFile || datosForm.imagen);
         if (errorValidacion) {
-            alert(errorValidacion);
+            toast.warn(errorValidacion);
             return; // Detiene el envío: no se contacta a Firebase
         }
 
@@ -90,7 +91,7 @@ function FormContainer({ productoAEditar, onProductoGuardado, onCancelarEdicion 
                 // Update: referencia al documento existente + updateDoc
                 await updateDoc(doc(db, 'productos', productoAEditar.id), productoFinal);
                 onProductoGuardado({ ...productoFinal, id: productoAEditar.id }, true);
-                alert('Producto actualizado con éxito.');
+                toast.success('Producto actualizado con éxito.');
             } else {
                 // Create: addDoc genera un ID automático
                 const docRef = await addDoc(collection(db, 'productos'), productoFinal);
@@ -98,11 +99,11 @@ function FormContainer({ productoAEditar, onProductoGuardado, onCancelarEdicion 
                 setDatosForm(estadoInicialForm);
                 setImagenFile(null);
                 setInputImagenKey(k => k + 1);
-                alert('Producto guardado con éxito.');
+                toast.success('Producto guardado con éxito.');
             }
         } catch (error) {
             console.error('Error en el proceso de envío:', error);
-            alert(`No se pudo guardar el producto: ${error.message}`);
+            toast.error(`No se pudo guardar el producto: ${error.message}`);
         } finally {
             setEnviando(false);
         }

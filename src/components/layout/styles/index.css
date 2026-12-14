@@ -166,11 +166,12 @@ img { display: block; max-width: 100%; }
 /* — contenido principal — */
 .site-main {
   min-height: 60vh;
-  padding: var(--space-8) 34px;
+  padding: var(--space-6) 16px;
 }
 
-@media (max-width: 600px) {
+/* Mobile-first: más aire a partir de tablets */
+@media (min-width: 601px) {
   .site-main {
-    padding: var(--space-6) 16px;
+    padding: var(--space-8) 34px;
   }
 }

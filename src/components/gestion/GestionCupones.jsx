@@ -1,11 +1,15 @@
-import "./styles/gestion.css"
 import "../form/styles/form.css"
 import { useState, useEffect } from "react";
 import { collection, getDocs, addDoc, deleteDoc, doc } from "firebase/firestore";
+import { toast } from "react-toastify";
 import { db } from "../../firebase/config";
 import { BotonEliminar } from "./BotonesAccion.jsx";
 import { FaTrash, FaPlus } from "react-icons/fa";
+import { ListaGestion, ProductoItem, ProductoInfo } from "./ListaGestion.jsx";
 import Seo from "../layout/Seo.jsx";
+import Cargando from "../ui/Cargando.jsx";
+import MensajeError from "../ui/MensajeError.jsx";
+import ConfirmModal from "../ui/ConfirmModal.jsx";
 
 const estadoInicialCupon = { codigo: "", descuento: "" };
 
@@ -14,6 +18,8 @@ function GestionCupones() {
     const [datosCupon, setDatosCupon] = useState(estadoInicialCupon);
     const [error, setError] = useState(null);
     const [cargando, setCargando] = useState(true);
+    const [cuponAEliminar, setCuponAEliminar] = useState(null);
+    const [eliminando, setEliminando] = useState(false);
 
     useEffect(() => {
         getDocs(collection(db, "cupones"))
@@ -38,7 +44,7 @@ function GestionCupones() {
         evento.preventDefault();
         const descuento = Number(datosCupon.descuento);
         if (datosCupon.codigo.trim() === "" || !Number.isInteger(descuento) || descuento < 1 || descuento > 100) {
-            alert("Ingresá un código y un descuento entero entre 1 y 100.");
+            toast.warn("Ingresá un código y un descuento entero entre 1 y 100.");
             return;
         }
         const nuevoCupon = {
@@ -49,27 +55,32 @@ function GestionCupones() {
             const docRef = await addDoc(collection(db, "cupones"), nuevoCupon);
             setCupones([...cupones, { ...nuevoCupon, id: docRef.id }]);
             setDatosCupon(estadoInicialCupon);
+            toast.success(`Cupón ${nuevoCupon.codigo} creado.`);
         } catch (error) {
             console.error("Error al crear el cupón:", error);
-            alert("No se pudo crear el cupón.");
+            toast.error("No se pudo crear el cupón.");
         }
     };
 
-    // Delete: doc() arma la referencia y deleteDoc() la borra
-    const handleDelete = async (id) => {
-        const confirmacion = window.confirm("¿Está seguro de que desea eliminar este cupón?");
-        if (!confirmacion) return;
+    // Delete (tras confirmar en el modal): doc() arma la referencia y deleteDoc() la borra
+    const confirmarEliminacion = async () => {
+        const { id, codigo } = cuponAEliminar;
+        setEliminando(true);
         try {
             await deleteDoc(doc(db, "cupones", id));
-            setCupones(cupones.filter(cupon => cupon.id !== id));
+            setCupones(prevCupones => prevCupones.filter(cupon => cupon.id !== id));
+            toast.success(`Cupón ${codigo} eliminado.`);
         } catch (error) {
             console.error("Error al eliminar el cupón:", error);
-            alert("No se pudo eliminar el cupón.");
+            toast.error("No se pudo eliminar el cupón.");
+        } finally {
+            setEliminando(false);
+            setCuponAEliminar(null);
         }
     };
 
     return (
-        <section className="gestion">
+        <section>
             <Seo titulo="Cupones" />
             <h2>Cupones de descuento</h2>
 
@@ -89,27 +100,36 @@ function GestionCupones() {
                     </div>
                 </div>
                 <div className="form-actions">
-                    <button className="btn btn-primary" type="submit"><FaPlus /> Crear cupón</button>
+                    <button className="btn btn-primary" type="submit"><FaPlus aria-hidden="true" /> Crear cupón</button>
                 </div>
             </form>
 
             <hr className="hr" />
             <h3>Cupones vigentes</h3>
-            {cargando && <p>Cargando cupones, por favor espere...</p>}
-            {error && <p>Error: {error}</p>}
+            {cargando && <Cargando texto="Cargando cupones..." alto="120px" />}
+            {error && <MensajeError>{error}</MensajeError>}
             {!cargando && !error && cupones.length === 0 && (
                 <p className="text-muted">Todavía no hay cupones cargados.</p>
             )}
-            <ul className="gestion-list">
+            <ListaGestion>
                 {cupones.map((cupon) => (
-                    <li key={cupon.id} className="gestion-item">
-                        <span><strong>{cupon.codigo}</strong> · {cupon.descuento}% de descuento</span>
-                        <BotonEliminar onClick={() => handleDelete(cupon.id)} aria-label={`Eliminar cupón ${cupon.codigo}`}>
-                            <FaTrash /> Eliminar
+                    <ProductoItem key={cupon.id}>
+                        <ProductoInfo><strong>{cupon.codigo}</strong> · {cupon.descuento}% de descuento</ProductoInfo>
+                        <BotonEliminar onClick={() => setCuponAEliminar(cupon)} aria-label={`Eliminar cupón ${cupon.codigo}`}>
+                            <FaTrash aria-hidden="true" /> Eliminar
                         </BotonEliminar>
-                    </li>
+                    </ProductoItem>
                 ))}
-            </ul>
+            </ListaGestion>
+
+            <ConfirmModal
+                show={cuponAEliminar !== null}
+                titulo="Eliminar cupón"
+                mensaje={`¿Seguro que querés eliminar el cupón ${cuponAEliminar?.codigo ?? ""}? Esta acción no se puede deshacer.`}
+                onConfirmar={confirmarEliminacion}
+                onCancelar={() => setCuponAEliminar(null)}
+                procesando={eliminando}
+            />
         </section>
     );
 }
