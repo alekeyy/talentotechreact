@@ -5,8 +5,11 @@
 // Si alguna se aceptara, el script borra lo que creó y avisa del problema.
 import { initializeApp } from "firebase/app";
 import {
-    getFirestore, collection, getDocs, addDoc, deleteDoc, doc, setDoc, limit, query
+    getFirestore, collection, getDocs, addDoc, deleteDoc, doc, setDoc, limit, query, setLogLevel
 } from "firebase/firestore";
+
+// Los rechazos son el resultado esperado: evitamos que Firebase los imprima como errores
+setLogLevel("silent");
 
 const app = initializeApp({
     apiKey: process.env.VITE_FIREBASE_API_KEY,
