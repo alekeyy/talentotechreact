@@ -2,14 +2,14 @@ import "./styles/items.css"
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
-import { useCart } from "../../context/CartContext.jsx";
+import { useCarrito } from "../../context/CarritoContext.jsx";
 import { FaPlus, FaMinus, FaCartPlus, FaStar, FaRegStar } from "react-icons/fa";
 
 function ItemDetails({id, nombre, categoria, precio, stock, imagen}){
     const [contador, setContador] = useState(0);
     const [mensaje, setMensaje] = useState("");
     const [favorito, setFavorito] = useState(false);
-    const { addToCart, isInCart, getCantidadActual } = useCart();
+    const { addToCart, isInCart, getCantidadActual } = useCarrito();
     // Lo que ya hay en el carrito vive en el contexto: no se pierde al navegar
     const cantidadActual = getCantidadActual(id);
 

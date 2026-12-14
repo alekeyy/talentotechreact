@@ -4,24 +4,20 @@ Proyecto final del curso de React de **Talento Tech** para el cliente ficticio *
 
 🔗 **Sitio publicado:** https://alekeyy.github.io/talentotechreact/
 
-## Funcionalidades
+## Funcionalidades (requerimientos de la entrega final)
 
 | Requerimiento | Cómo está resuelto |
 | --- | --- |
-| Carrito con Context API | `CartContext`: agregar desde el catálogo o el detalle (con límite de stock), eliminar, vaciar, total y contador en el menú |
-| Autenticación | `AuthContext` con Firebase Authentication: registro, login, perfil y logout (que además vacía el carrito y la búsqueda) |
-| Rutas protegidas | `ProtectedRoute`: `/perfil` pide sesión; `/alta` y `/admin/cupones` piden rol `admin` |
-| CRUD de productos | Formulario controlado con validaciones, alta con imagen en ImgBB, edición y baja con modal de confirmación |
-| Cupones | Alta y baja de cupones de descuento (solo administradores) |
-| Carga y errores | Spinners de React-Bootstrap y mensajes de error en cada consulta a Firestore |
-| Diseño responsivo | Mobile-first con la grilla de React-Bootstrap, adaptada al sistema de diseño propio |
-| Componentes estilizados | styled-components en los botones y la lista del panel de gestión |
-| Íconos | React Icons en botones y acciones, con etiquetas ARIA |
-| Notificaciones | React Toastify en lugar de `alert()` |
-| SEO | React Helmet (`react-helmet-async`): título y descripción por página, dinámicos en el detalle |
-| Búsqueda | Barra en el header que filtra por nombre o categoría mientras escribís |
-| Paginación | Firestore con `orderBy` + `limit` + `startAfter` ("Cargar más" / "Ver menos") |
-| Rendimiento | Code splitting con `React.lazy` y `Suspense` por página, librerías en archivos separados e imágenes con `loading="lazy"` |
+| **1.1** Carrito con Context API | `CarritoContext` (`useCarrito`): agregar desde el catálogo o el detalle, incrementar y decrementar con límite de stock, eliminar, vaciar, total y contador en el menú |
+| **1.2** Autenticación | `AuthContext` con Firebase Authentication: registro, login, perfil y logout (que además vacía el carrito y la búsqueda) |
+| **1.2** Rutas protegidas | `ProtectedRoute`: `/perfil` pide sesión; `/alta` y `/admin/cupones` piden rol `admin` |
+| **2.1** CRUD de productos | Formulario controlado con validaciones, alta con imagen en ImgBB, edición y baja con modal de confirmación |
+| **2.1** Cupones (extra) | Alta y baja de cupones de descuento, solo para administradores |
+| **2.2** Carga y errores | Spinners de React-Bootstrap y mensajes de error en cada consulta a Firestore; notificaciones con React Toastify |
+| **3** Diseño y responsividad | Mobile-first con la grilla de React-Bootstrap adaptada al sistema de diseño propio, styled-components en el panel de gestión, React Icons con etiquetas ARIA y React Helmet para título y descripción por página. Se eligió Bootstrap en lugar de Tailwind, como permite la consigna |
+| **4.1** Búsqueda | Barra en el header que filtra por nombre o categoría mientras escribís |
+| **4.2** Paginación | Firestore con `orderBy` + `limit` + `startAfter` ("Cargar más" / "Ver menos") |
+| **5** Despliegue | Repositorio público y deploy automático en GitHub Pages. Code splitting con `React.lazy`, librerías en archivos separados e imágenes con `loading="lazy"` |
 
 ## Tecnologías
 

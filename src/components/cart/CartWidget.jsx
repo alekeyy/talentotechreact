@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
-import { useCart } from "../../context/CartContext.jsx";
+import { useCarrito } from "../../context/CarritoContext.jsx";
 import { FaShoppingCart } from "react-icons/fa";
 
 function CartWidget() {
-    const { getCartQuantity } = useCart();
+    const { getCartQuantity } = useCarrito();
     const totalItems = getCartQuantity();
 
     return (

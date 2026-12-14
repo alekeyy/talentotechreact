@@ -4,16 +4,16 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import { BrowserRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { AuthProvider } from './context/AuthContext.jsx';
-import { CartProvider } from './context/CartContext.jsx';
+import { CarritoProvider } from './context/CarritoContext.jsx';
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(
     <HelmetProvider>
       <BrowserRouter basename={import.meta.env.BASE_URL}>
         <AuthProvider>
-          <CartProvider>
+          <CarritoProvider>
             <App />
-          </CartProvider>
+          </CarritoProvider>
         </AuthProvider>
       </BrowserRouter>
     </HelmetProvider>

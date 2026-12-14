@@ -1,12 +1,12 @@
 import "./styles/cart.css"
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
-import { useCart } from "../context/CartContext.jsx";
-import { FaTrash, FaCheck } from "react-icons/fa";
+import { useCarrito } from "../context/CarritoContext.jsx";
+import { FaTrash, FaCheck, FaPlus, FaMinus } from "react-icons/fa";
 import Seo from "../components/layout/Seo.jsx";
 
 function Cart() {
-    const { cart, clearCart, removeItem, getCartTotal } = useCart();
+    const { cart, clearCart, removeItem, incrementarCantidad, decrementarCantidad, getCartTotal } = useCarrito();
 
     const finalizarCompra = () => {
         toast.success("¡Gracias por tu compra!");
@@ -33,9 +33,21 @@ function Cart() {
                 {cart.map(item => (
                     <li key={item.id} className="cart-item">
                         <img className="cart-item-img" src={item.imagen} alt={item.nombre} loading="lazy" />
-                        <div>
+                        <div className="cart-item-info">
                             <h4>{item.nombre}</h4>
-                            <p className="text-muted">Cantidad: {item.cantidad} · Precio unitario: ${item.precio}</p>
+                            <p className="text-muted">Precio unitario: ${item.precio}</p>
+                        </div>
+                        {/* Incrementar / decrementar: entre 1 y el stock disponible */}
+                        <div className="cart-item-cantidad" role="group" aria-label={`Cantidad de ${item.nombre}`}>
+                            <button className="btn btn-secondary" onClick={() => decrementarCantidad(item.id)}
+                                disabled={item.cantidad <= 1} aria-label="Restar una unidad">
+                                <FaMinus aria-hidden="true" />
+                            </button>
+                            <span aria-live="polite">{item.cantidad}</span>
+                            <button className="btn btn-secondary" onClick={() => incrementarCantidad(item.id)}
+                                disabled={item.cantidad >= item.stock} aria-label="Sumar una unidad">
+                                <FaPlus aria-hidden="true" />
+                            </button>
                         </div>
                         <p className="cart-item-subtotal">${Number(item.precio) * item.cantidad}</p>
                         <button className="btn btn-ghost" onClick={() => removeItem(item.id)} aria-label={`Eliminar ${item.nombre} del carrito`}><FaTrash aria-hidden="true" /> Eliminar</button>

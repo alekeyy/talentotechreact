@@ -4,11 +4,11 @@ import { Link } from "react-router-dom";
 import { Card, Button } from "react-bootstrap";
 import { FaRegStar, FaStar, FaCartPlus } from "react-icons/fa";
 import { toast } from "react-toastify";
-import { useCart } from "../../context/CartContext.jsx";
+import { useCarrito } from "../../context/CarritoContext.jsx";
 
 function Item({id, nombre, categoria, precio, stock, imagen}){
     const [favorito, setFavorito] = useState(false);
-    const { addToCart, getCantidadActual } = useCart();
+    const { addToCart, getCantidadActual } = useCarrito();
     // Sin stock restante (contando lo que ya está en el carrito) no se puede agregar
     const sinStock = getCantidadActual(id) >= stock;
 
