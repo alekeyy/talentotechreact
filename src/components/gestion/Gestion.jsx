@@ -3,6 +3,9 @@ import { useState, useEffect } from "react";
 import { collection, getDocs, deleteDoc, doc } from "firebase/firestore";
 import { db } from "../../firebase/config";
 import FormContainer from "../form/FormContainer.jsx";
+import { BotonEditar, BotonEliminar } from "./BotonesAccion.jsx";
+import { FaEdit, FaTrash } from "react-icons/fa";
+import Seo from "../layout/Seo.jsx";
 
 function Gestion() {
     const [productos, setProductos] = useState([]);
@@ -64,6 +67,7 @@ function Gestion() {
 
     return (
         <section className="gestion">
+            <Seo titulo="Gestión de productos" />
             <h2>Gestión de productos</h2>
             <FormContainer
                 productoAEditar={productoAEditar}
@@ -82,8 +86,12 @@ function Gestion() {
                             <strong>{prod.nombre}</strong> · {prod.categoria} · ${prod.precio} · Stock: {prod.stock}
                         </span>
                         <div className="gestion-item-acciones">
-                            <button className="btn btn-ghost" onClick={() => handleEditClick(prod)}>Editar</button>
-                            <button className="btn btn-ghost" onClick={() => handleDelete(prod.id)}>Eliminar</button>
+                            <BotonEditar onClick={() => handleEditClick(prod)} aria-label={`Editar ${prod.nombre}`}>
+                                <FaEdit /> Editar
+                            </BotonEditar>
+                            <BotonEliminar onClick={() => handleDelete(prod.id)} aria-label={`Eliminar ${prod.nombre}`}>
+                                <FaTrash /> Eliminar
+                            </BotonEliminar>
                         </div>
                     </li>
                 ))}

@@ -1,11 +1,27 @@
-/*div>
-  <div className="product">
-            <img className="img-thumbnail product-img"src={imagen}></img>
-        </div>
-        <h3 className="product-title">{nombre}</h3>
-        <p className="product-t
-    */
+/* — tarjeta del listado (Card de React-Bootstrap) — */
+.product-card-img {
+    height: 200px;
+    padding: var(--space-3);
+    object-fit: contain;
+    background: var(--color-bg);
+}
 
+.product-title {
+    font-size: 22px;
+}
+
+.product-fav {
+    flex-shrink: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-accent);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* — vista de detalle — */
 .product {
     display: flex;
     max-width: 400px;
@@ -24,11 +40,6 @@
     max-height: 200px;
     max-width: 200px;
 }
-.product-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-}
 
 .product-detail {
     max-width: 700px;
@@ -46,4 +57,10 @@
     .product {
         flex-direction: column;
     }
+}
+
+.product-fav-icon {
+    color: var(--color-accent);
+    font-size: 0.8em;
+    vertical-align: baseline;
 }

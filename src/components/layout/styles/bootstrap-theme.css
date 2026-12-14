@@ -1,0 +1,114 @@
+/*
+ * Puente entre Bootstrap y el sistema de diseño Organic.
+ *
+ * Bootstrap usa los mismos nombres de clase que Organic (.btn, .btn-primary,
+ * .text-muted...). En lugar de pelear con sus reglas, le cambiamos sus
+ * variables (--bs-*) por los tokens de Organic: así los componentes de
+ * React-Bootstrap (Row, Col, Card, Spinner, Modal...) se ven como el resto
+ * de la tienda. Se carga DESPUÉS de bootstrap.min.css y de index.css.
+ */
+
+:root {
+  --bs-body-font-family: var(--font-body);
+  --bs-body-font-size: 15px;
+  --bs-body-line-height: 1.55;
+  --bs-body-bg: var(--color-bg);
+  --bs-body-color: var(--color-text);
+  --bs-emphasis-color: var(--color-text);
+  --bs-secondary-color: color-mix(in srgb, var(--color-text) 55%, transparent);
+  --bs-tertiary-bg: var(--color-surface);
+  --bs-border-color: var(--color-divider);
+  --bs-border-radius: var(--radius-sm);
+  --bs-border-radius-lg: var(--radius-md);
+  --bs-border-radius-xl: var(--radius-lg);
+
+  --bs-primary: #c67139;
+  --bs-primary-rgb: 198, 113, 57;
+  --bs-link-color: var(--color-accent);
+  --bs-link-color-rgb: 198, 113, 57;
+  --bs-link-hover-color: var(--color-accent-600);
+  --bs-link-hover-color-rgb: 178, 98, 45;
+  --bs-focus-ring-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+/* — botones: las variantes de Organic expresadas con las variables de Bootstrap — */
+.btn {
+  --bs-btn-font-family: var(--font-heading);
+  --bs-btn-font-size: 14px;
+  --bs-btn-font-weight: var(--font-heading-weight);
+  --bs-btn-line-height: 1.2;
+  --bs-btn-padding-y: var(--space-2);
+  --bs-btn-padding-x: calc(var(--space-3) * 1.2);
+  --bs-btn-border-radius: 999px;
+  --bs-btn-color: var(--color-text);
+  --bs-btn-hover-color: var(--color-text);
+  --bs-btn-active-color: var(--color-text);
+  --bs-btn-focus-box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 30%, transparent);
+  --bs-btn-disabled-opacity: 0.45;
+}
+
+.btn-primary {
+  --bs-btn-color: var(--color-bg);
+  --bs-btn-bg: var(--color-accent);
+  --bs-btn-border-color: var(--color-accent);
+  --bs-btn-hover-color: var(--color-bg);
+  --bs-btn-hover-bg: var(--color-accent-600);
+  --bs-btn-hover-border-color: var(--color-accent-600);
+  --bs-btn-active-color: var(--color-bg);
+  --bs-btn-active-bg: var(--color-accent-700);
+  --bs-btn-active-border-color: var(--color-accent-700);
+  --bs-btn-disabled-color: var(--color-bg);
+  --bs-btn-disabled-bg: var(--color-accent);
+  --bs-btn-disabled-border-color: var(--color-accent);
+}
+
+.btn-secondary {
+  --bs-btn-color: var(--color-text);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--color-divider);
+  --bs-btn-hover-color: var(--color-text);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--color-text) 7%, transparent);
+  --bs-btn-hover-border-color: var(--color-divider);
+  --bs-btn-active-color: var(--color-text);
+  --bs-btn-active-bg: color-mix(in srgb, var(--color-text) 14%, transparent);
+  --bs-btn-active-border-color: var(--color-divider);
+  --bs-btn-disabled-color: var(--color-text);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: var(--color-divider);
+}
+
+.btn-ghost {
+  --bs-btn-color: var(--color-accent);
+  --bs-btn-hover-color: var(--color-accent);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  --bs-btn-active-color: var(--color-accent);
+  --bs-btn-active-bg: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-border-color: transparent;
+}
+
+/* — tarjetas (Card de React-Bootstrap) — */
+.card {
+  --bs-card-bg: var(--color-surface);
+  --bs-card-border-color: transparent;
+  --bs-card-border-radius: var(--radius-md);
+  --bs-card-inner-border-radius: var(--radius-md);
+  --bs-card-spacer-y: var(--space-4);
+  --bs-card-spacer-x: var(--space-4);
+  box-shadow: var(--shadow-sm);
+}
+
+/* — ajustes puntuales donde Bootstrap pisa a Organic — */
+.hr {
+  opacity: 1; /* Bootstrap le pone 0.25 a los <hr> */
+}
+
+.text-muted {
+  color: color-mix(in srgb, var(--color-text) 55%, transparent) !important;
+}
+
+.img-thumbnail {
+  background-color: var(--color-surface);
+  border-color: transparent;
+  border-radius: var(--radius-md);
+}

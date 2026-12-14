@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "../../firebase/config";
+import Seo from "../layout/Seo.jsx";
 
 
 function ItemDetailContainer(){
@@ -36,6 +37,11 @@ function ItemDetailContainer(){
         if (error) { return <p>Error: {error}</p>; }
 
     return <>
+        {/* Título y descripción dinámicos según el producto */}
+        <Seo
+            titulo={producto.nombre}
+            descripcion={`${producto.nombre} (${producto.categoria}) a $${producto.precio}. Detalles, stock y precio en GPU Seller.`}
+        />
         <Link to="/productos" className="btn btn-ghost">← Volver a productos</Link>
         <ItemDetails {...producto} />
     </>

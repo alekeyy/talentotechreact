@@ -3,6 +3,9 @@ import "../form/styles/form.css"
 import { useState, useEffect } from "react";
 import { collection, getDocs, addDoc, deleteDoc, doc } from "firebase/firestore";
 import { db } from "../../firebase/config";
+import { BotonEliminar } from "./BotonesAccion.jsx";
+import { FaTrash, FaPlus } from "react-icons/fa";
+import Seo from "../layout/Seo.jsx";
 
 const estadoInicialCupon = { codigo: "", descuento: "" };
 
@@ -67,6 +70,7 @@ function GestionCupones() {
 
     return (
         <section className="gestion">
+            <Seo titulo="Cupones" />
             <h2>Cupones de descuento</h2>
 
             <form className="form-card" onSubmit={manejarEnvio}>
@@ -85,7 +89,7 @@ function GestionCupones() {
                     </div>
                 </div>
                 <div className="form-actions">
-                    <button className="btn btn-primary" type="submit">Crear cupón</button>
+                    <button className="btn btn-primary" type="submit"><FaPlus /> Crear cupón</button>
                 </div>
             </form>
 
@@ -100,7 +104,9 @@ function GestionCupones() {
                 {cupones.map((cupon) => (
                     <li key={cupon.id} className="gestion-item">
                         <span><strong>{cupon.codigo}</strong> · {cupon.descuento}% de descuento</span>
-                        <button className="btn btn-ghost" onClick={() => handleDelete(cupon.id)}>Eliminar</button>
+                        <BotonEliminar onClick={() => handleDelete(cupon.id)} aria-label={`Eliminar cupón ${cupon.codigo}`}>
+                            <FaTrash /> Eliminar
+                        </BotonEliminar>
                     </li>
                 ))}
             </ul>

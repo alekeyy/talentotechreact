@@ -2,6 +2,7 @@ import "../form/styles/form.css"
 import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
+import Seo from "../layout/Seo.jsx";
 
 function Login() {
     const [email, setEmail] = useState("");
@@ -34,6 +35,7 @@ function Login() {
 
     return (
         <section>
+            <Seo titulo="Iniciar sesión" />
             <form className="form-card" onSubmit={handleLogin}>
                 <h2>Iniciar sesión</h2>
                 <div className="form-group">

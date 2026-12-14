@@ -30,7 +30,18 @@
 }
 
 .site-header-search {
+  position: relative;
   flex: 0 1 230px;
+}
+
+.site-header-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  transform: translateY(-50%);
+  font-size: 12px;
+  opacity: 0.55;
+  pointer-events: none;
 }
 
 .site-header-search .input {
@@ -38,6 +49,7 @@
   min-height: 34px;
   border-radius: 999px;
   font-size: 12.5px;
+  padding-left: 32px;
 }
 
 @media (max-width: 720px) {

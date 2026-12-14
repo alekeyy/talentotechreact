@@ -2,6 +2,7 @@ import "../form/styles/form.css"
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
+import Seo from "../layout/Seo.jsx";
 
 function Registro() {
     const [email, setEmail] = useState("");
@@ -40,6 +41,7 @@ function Registro() {
 
     return (
         <section>
+            <Seo titulo="Crear cuenta" />
             <form className="form-card" onSubmit={handleSubmit}>
                 <h2>Crear una nueva cuenta</h2>
                 <div className="form-group">
