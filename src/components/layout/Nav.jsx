@@ -8,6 +8,8 @@ function Nav() {
             <ul className="site-nav-list">
                 <li><Link to="/">Inicio</Link></li>
                 <li><Link to="/productos">Productos</Link></li>
+                <li><Link to="/alta">Gestión</Link></li>
+                <li><Link to="/admin/cupones">Cupones</Link></li>
                 <li><CartWidget /></li>
             </ul>
         </nav>
