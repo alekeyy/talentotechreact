@@ -1,8 +1,9 @@
 import Header from "./Header"
 import Footer from "./Footer"
-import { useEffect } from "react";
+import { useEffect, Suspense } from "react";
 import { Outlet, useLocation } from "react-router-dom"
 import { ToastContainer } from "react-toastify";
+import Cargando from "../ui/Cargando.jsx";
 import "./styles/index.css"
 import "./styles/bootstrap-theme.css"
 
@@ -18,7 +19,11 @@ const Layout = () => {
         <>
             <Header />
             <main className="site-main">
-                <Outlet />
+                {/* Mientras se descarga una página (React.lazy) mostramos el spinner;
+                    el header y el footer quedan visibles */}
+                <Suspense fallback={<Cargando />}>
+                    <Outlet />
+                </Suspense>
             </main>
             <Footer />
             {/* Un solo contenedor para todas las notificaciones de la app */}

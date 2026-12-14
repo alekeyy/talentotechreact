@@ -32,7 +32,7 @@ function Cart() {
             <ul className="cart-list">
                 {cart.map(item => (
                     <li key={item.id} className="cart-item">
-                        <img className="cart-item-img" src={item.imagen} alt={item.nombre} />
+                        <img className="cart-item-img" src={item.imagen} alt={item.nombre} loading="lazy" />
                         <div>
                             <h4>{item.nombre}</h4>
                             <p className="text-muted">Cantidad: {item.cantidad} · Precio unitario: ${item.precio}</p>

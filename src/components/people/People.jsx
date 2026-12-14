@@ -4,7 +4,7 @@ function People({nombre, rol, email, linkedinURL, fotoURL}){
     return <>
         <div className="person-card">
             {fotoURL
-                ? <img className="person-photo" src={fotoURL} alt={nombre} />
+                ? <img className="person-photo" src={fotoURL} alt={nombre} loading="lazy" />
                 : <div className="person-photo">{iniciales}</div>}
             <div>
                 <h5 className="person-name">{nombre}</h5>

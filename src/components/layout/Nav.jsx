@@ -1,16 +1,12 @@
 import "./styles/nav.css"
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import CartWidget from "../cart/CartWidget.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
+import useCerrarSesion from "../../hooks/useCerrarSesion.js";
 
 function Nav() {
-    const { user, logout } = useAuth();
-    const navigate = useNavigate();
-
-    const cerrarSesion = async () => {
-        await logout();
-        navigate("/");
-    };
+    const { user } = useAuth();
+    const cerrarSesion = useCerrarSesion();
 
     return (
         <nav className="site-nav">

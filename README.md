@@ -8,8 +8,8 @@ Proyecto final del curso de React de **Talento Tech** para el cliente ficticio *
 
 | Requerimiento | Cómo está resuelto |
 | --- | --- |
-| Carrito con Context API | `CartContext`: agregar con límite de stock, eliminar, vaciar, total y contador en el menú |
-| Autenticación | `AuthContext` con Firebase Authentication: registro, login, logout y perfil |
+| Carrito con Context API | `CartContext`: agregar desde el catálogo o el detalle (con límite de stock), eliminar, vaciar, total y contador en el menú |
+| Autenticación | `AuthContext` con Firebase Authentication: registro, login, perfil y logout (que además vacía el carrito y la búsqueda) |
 | Rutas protegidas | `ProtectedRoute`: `/perfil` pide sesión; `/alta` y `/admin/cupones` piden rol `admin` |
 | CRUD de productos | Formulario controlado con validaciones, alta con imagen en ImgBB, edición y baja con modal de confirmación |
 | Cupones | Alta y baja de cupones de descuento (solo administradores) |
@@ -21,6 +21,7 @@ Proyecto final del curso de React de **Talento Tech** para el cliente ficticio *
 | SEO | React Helmet (`react-helmet-async`): título y descripción por página, dinámicos en el detalle |
 | Búsqueda | Barra en el header que filtra por nombre o categoría mientras escribís |
 | Paginación | Firestore con `orderBy` + `limit` + `startAfter` ("Cargar más" / "Ver menos") |
+| Rendimiento | Code splitting con `React.lazy` y `Suspense` por página, librerías en archivos separados e imágenes con `loading="lazy"` |
 
 ## Tecnologías
 

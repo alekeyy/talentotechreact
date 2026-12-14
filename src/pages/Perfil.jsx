@@ -1,15 +1,10 @@
-import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import Seo from "../components/layout/Seo.jsx";
+import useCerrarSesion from "../hooks/useCerrarSesion.js";
 
 function Perfil() {
-    const { user, logout } = useAuth();
-    const navigate = useNavigate();
-
-    const cerrarSesion = async () => {
-        await logout();
-        navigate("/"); // después de cerrar sesión volvemos al inicio
-    };
+    const { user } = useAuth();
+    const cerrarSesion = useCerrarSesion(); // limpia carrito y búsqueda, y vuelve al inicio
 
     return (
         <section>
