@@ -7,6 +7,7 @@
 
 .site-nav-list {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 20px;
   margin: 0;
@@ -29,6 +30,25 @@
 }
 
 .site-nav-list a[aria-current='page'] {
+  opacity: 1;
+  color: var(--color-accent);
+}
+
+/* Botón "Cerrar sesión": se ve como los enlaces del nav */
+.site-nav-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+  opacity: 0.72;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.site-nav-button:hover {
   opacity: 1;
   color: var(--color-accent);
 }

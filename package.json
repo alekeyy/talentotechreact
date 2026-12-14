@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "seed": "node --env-file=.env scripts/seed-firestore.js"
+    "seed": "node --env-file=.env scripts/seed-firestore.js",
+    "set-admin": "node --env-file=.env scripts/set-admin.js"
   },
   "dependencies": {
     "firebase": "^13.0.0",

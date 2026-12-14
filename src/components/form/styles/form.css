@@ -47,3 +47,9 @@
         flex-direction: column;
     }
 }
+
+.form-error {
+    margin: 0;
+    color: var(--color-accent-700);
+    font-size: 13px;
+}

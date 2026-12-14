@@ -1,5 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
+import { getAuth } from "firebase/auth";
 
 // Las credenciales vienen del archivo .env (ver .env.example).
 // Vite solo expone al navegador las variables que empiezan con VITE_
@@ -16,3 +17,6 @@ const app = initializeApp(firebaseConfig);
 
 // Exportamos la base de datos para usarla desde cualquier componente
 export const db = getFirestore(app);
+
+// Servicio de autenticación (login, registro, sesión)
+export const auth = getAuth(app);
